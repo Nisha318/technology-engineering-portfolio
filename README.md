@@ -8,7 +8,12 @@ Projects document technical implementations, architectural decisions, security c
 
 ## Project Index
 
-Project entries are added as individual deliverables are reviewed and approved for public release.
+### Incident Response
+
+- [EC2 Incident Response](incident-response/ec2-incident-response/README.md) -
+  AWS forensic evidence acquisition, incident investigation,
+  containment and evidence-preserving workload cleanup in an
+  isolated personal AWS sandbox environment.
 
 ## Engineering Approach
 

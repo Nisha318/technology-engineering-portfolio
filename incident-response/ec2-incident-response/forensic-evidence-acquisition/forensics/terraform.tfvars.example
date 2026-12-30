@@ -1,0 +1,3 @@
+expected_account_id = "<trusted-test-account-id>"
+bucket_name         = "pb02-evidence-<unique-lowercase-suffix>"
+operator_role_arn   = "<full-test-admin-iam-role-arn>"

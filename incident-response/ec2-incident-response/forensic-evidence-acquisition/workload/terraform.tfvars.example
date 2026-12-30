@@ -1,0 +1,3 @@
+expected_account_id = "<trusted-test-account-id>"
+ami_id              = "<approved-regional-ami-id>"
+operator_role_arn   = "<full-test-admin-iam-role-arn>"
