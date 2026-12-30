@@ -1,0 +1,104 @@
+# ============================================================
+# Technology Engineering Portfolio
+# ============================================================
+
+# Credentials, secrets and local environment configuration
+.env
+.env.*
+!.env.example
+!.env.template
+credentials
+credentials.json
+secrets.json
+secrets.yaml
+secrets.yml
+*.pem
+*.key
+*.pfx
+*.p12
+*.jks
+
+# Cloud and identity authentication data
+.aws/
+.azure/
+.kube/
+.ssh/
+kubeconfig
+kubeconfig.yaml
+kubeconfig.yml
+application_default_credentials.json
+
+# Terraform and OpenTofu
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+tfplan
+*.tfvars
+*.tfvars.json
+.terraformrc
+terraform.rc
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+crash.log
+
+# Private engineering governance and session records
+AGENTS.md
+PROJECT_INSTRUCTIONS.md
+PROJECT_ROADMAP.md
+PROJECT_STATUS.md
+PROJECT_TRANSITION_HANDOFF.md
+SESSION_HANDOFF_TEMPLATE.md
+COMMON_CONTROLS_FRAMEWORK_HANDOFF.md
+Technology-Engineering-Portfolio-Governance-v*.md
+*-session-handoff*.md
+*-Project-Instructions-*.md
+
+# Private and raw evidence
+private/
+raw-evidence/
+private-evidence/
+evidence/raw/
+evidence/private/
+*.log
+
+# Archives and export packages
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.7z
+*.gz
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# JavaScript and TypeScript
+node_modules/
+dist/
+build/
+coverage/
+*.tsbuildinfo
+
+# Local IDE and development configuration
+.vscode/
+.idea/
+*.swp
+*.swo
+*.tmp
+*.bak
+
+# Operating system artifacts
+.DS_Store
+Thumbs.db
+Desktop.ini
