@@ -1,12 +1,12 @@
 # EC2 Forensic Evidence Acquisition
 
-**AWS Security Automation & Continuous Compliance Platform | PB-02 Practice Lab 1**
+**AWS incident response engineering | PB-02**
 
-This personal lab demonstrates a guided evidence-first investigation of an EC2 instance created outside an approved infrastructure-as-code workflow. The instance was deliberately deployed by a restricted simulation role in an isolated AWS test environment. It was not a production security incident.
+This case study examines the engineering and execution of an evidence-driven AWS incident response workflow. An EC2 instance was deliberately launched by a restricted simulation role outside the approved infrastructure-as-code process in an isolated personal AWS sandbox environment. The investigation correlated AWS audit records and resource inventory, preserved forensic evidence and verified controlled resource removal.
 
 The [evidence summary](EVIDENCE-SUMMARY.md) presents selected, sanitized
-publication copies of screenshots from the completed exercise. The
-[implementation guide](README.md) documents the Terraform roots,
+publication copies of screenshots from the completed project. The
+[project README](README.md) documents the Terraform roots,
 external prerequisites and procedural safeguards.
 
 ## Objectives
@@ -16,9 +16,9 @@ external prerequisites and procedural safeguards.
 - Preserve configuration and disk evidence before removing the suspect resource.
 - Verify that disposable infrastructure can be removed without deleting investigation resources or retained evidence.
 
-## Lab architecture
+## Sandbox architecture
 
-![PB-02 Practice Lab 1 architecture and evidence lifecycle](assets/PB02-L01-Architecture-and-Evidence-Lifecycle.png)
+![PB-02 sandbox architecture and evidence lifecycle](assets/PB02-L01-Architecture-and-Evidence-Lifecycle.png)
 
 The architecture illustrates the isolated EC2 workload,
 centralized CloudTrail logging, forensic investigation
@@ -27,11 +27,11 @@ boundaries.
 
 [View the scalable architecture diagram](assets/PB02-L01-Architecture-and-Evidence-Lifecycle.svg)
 
-## Architecture
+## Architecture and numbered data flows
 
 ```mermaid
 flowchart LR
-  O["Authorized lab operator"] -->|"1. Terraform / simulated console launch"| W["Isolated test EC2 workloads"]
+  O["Authorized sandbox operator"] -->|"1. Terraform / simulated console launch"| W["Isolated test EC2 workloads"]
   W -->|"2. API audit events via CloudTrail"| L["Central log archive"]
   L -->|"3. Scoped acquisition"| P["Local private analysis"]
   P -->|"4. Original log copies and manifests"| E["Protected evidence bucket"]
@@ -43,21 +43,30 @@ flowchart LR
   S -.-> E
 ```
 
-The diagram represents the exercise's architecture and sequence. The evidence and workload configuration use separate state lifecycles; the backend and evidence bucket are distinct.
+The diagram represents the project's architecture and sequence. The evidence and workload configuration use separate state lifecycles. The backend and evidence bucket are distinct.
 
 ## Threat-informed approach
 
-The risk scenarios below are a retrospective analysis of the lab design. Unauthorized provisioning is a potential abuse of valid cloud permissions. MITRE ATT&CK [T1578.002, Create Cloud Instance](https://attack.mitre.org/techniques/T1578/002/) provides a relevant hypothetical attack analogue. The lab does not demonstrate actual adversarial access.
+The risk scenarios below are a retrospective analysis of the sandbox design. Unauthorized provisioning is a potential abuse of valid cloud permissions. MITRE ATT&CK [T1578.002, Create Cloud Instance](https://attack.mitre.org/techniques/T1578/002/) provides a relevant hypothetical attack analogue. The restricted simulation role supplied the incident activity used to evaluate the response workflow.
 
 | Security requirement | Control implementation | Scoped validation |
 |---|---|---|
-| Detect and attribute deployment outside the approved process | CloudTrail, scoped simulation role, approved baseline | Four API events correlated across local and SQL analysis; two denied and two accepted |
-| Preserve audit evidence | Separate evidence repository, original compressed copies and SHA-256 manifests | 51 original logs retained; 55 evidence files verified across all collected categories |
-| Target only the suspect resource | Approved dedicated containment security group association | Target reassigned; legitimate instance kept its group. Actual network reduction was not demonstrated |
+| Detect and attribute deployment outside the approved process | CloudTrail, scoped simulation role, approved baseline | Four API events correlated across local and SQL analysis, with two denied and two accepted |
+| Preserve audit evidence | Separate evidence repository, original compressed copies and SHA-256 manifests | 51 original logs retained. 55 evidence files verified across all collected categories |
+| Target only the suspect resource | Approved dedicated containment security group association | Target reassigned. The legitimate instance kept its group. Actual network reduction was not demonstrated |
 | Preserve disk evidence before eradication | Private AMI with associated encrypted EBS snapshot, source provenance | Both available/completed before termination and retained after cleanup |
 | Prevent accidental evidence destruction during workload cleanup | Separate Terraform states and human-reviewed destroy plan | Nine workload resources destroyed, investigation environment retained |
 
-These results establish bounded lab observations. They are not a formal control certification.
+The observed results support the scoped security requirements in this table. Formal control certification was outside the assessment scope.
+
+## Engineering implementation and design trade-offs
+
+- The isolated workload used local-only routing, private EC2 networking, required IMDSv2 and encrypted 8 GiB gp3 root disks without an instance profile. The simulation role restricted launch configuration and launch-time tagging. Regional inventory reads and future resource identifiers required a broader resource scope. Instance count and the 48-hour operating limit were operator-managed, not enforced by IAM.
+- The evidence bucket used versioning, SSE-S3 encryption, public access blocks and explicit denies protecting original evidence and manifest versions from deletion. Administrators could still change policies, and versioning did not prevent replacement of the current object version.
+- Athena used a 100 MiB per-query scan cutoff, with a separate results lifecycle. Current results expired after seven days and noncurrent results after one day. Original evidence had no automated expiration. Canceled queries and retained storage could still incur charges.
+- Independent Terraform states allowed workload cleanup without retiring the investigation environment. The remote state bucket and retained evidence bucket were separate. Forensic artifacts and evidence required independent verification before and after destructive actions.
+
+These design decisions establish the technical boundaries for evidence protection, workload isolation and controlled cleanup.
 
 ## Investigation and response workflow
 
@@ -71,11 +80,11 @@ These results establish bounded lab observations. They are not a formal control 
 8. Complete response chronology and retained evidence verification. Review and apply the separately approved workload Terraform destroy plan.
 9. Independently reconcile named AWS resources, both Terraform states, retained evidence and current authorized access.
 
-The formal timeline was reconstructed after eradication in this exercise. The revised runbook requires timeline review before destructive eradication, subject to approved emergency response procedures. The initial S3 upload lacked its CloudTrail checksum manifest. It was uploaded and independently verified later. The corrected workflow requires manifest upload and round-trip validation before Athena analysis.
+The formal timeline was reconstructed after the suspect instance was terminated and before Terraform workload destruction. The revised runbook requires timeline review before destructive eradication, subject to approved emergency response procedures. The initial S3 upload lacked its CloudTrail checksum manifest. It was uploaded and independently verified later. The corrected workflow requires manifest upload and round-trip validation before Athena analysis.
 
 ## Observed results
 
-| Metric | Lab outcome |
+| Metric | Observed sandbox outcome |
 |---|---:|
 | Relevant launch events | 4 |
 | Accepted launches | 2 |
@@ -89,9 +98,9 @@ The formal timeline was reconstructed after eradication in this exercise. The re
 
 The two Athena queries yielded four event rows and two accepted launch rows respectively. The workload apply completed with nine destroyed, zero added and zero changed. A repeated attempt against the original saved plan was rejected as stale. Subsequent read-only inventory showed the named workload resources removed, forensic artifacts preserved, workgroup enabled and the Glue table still pointing to retained CloudTrail evidence.
 
-## Historical implementation validation
+## Historical source and export validation
 
-The following checks were recorded during the original lab source review.
+The following checks were recorded during the original engineering source review.
 They describe that reviewed implementation, not a fresh test of the public
 export.
 
@@ -103,10 +112,13 @@ export.
 | Checkov | 47 passed, 10 failed, 0 skipped |
 | Gitleaks | No findings within the reviewed scan scope |
 
-The Checkov findings remain documented as lab decisions and residual
-risks in the [implementation guide](README.md#scanner-review-and-deferred-items).
+The Checkov findings remain documented as sandbox design decisions and residual
+risks in the [scanner review](README.md#scanner-review-and-deferred-items).
 They are not suppressed or treated as passing checks. The scoped checks
 do not constitute certification or a comprehensive security assessment.
+A separate review of the isolated 33-file portfolio export subsequently
+recorded the same Terraform, TFLint, Checkov and Gitleaks outcomes. These
+are historical export results before this documentation amendment.
 
 ## Limitations and lessons learned
 
@@ -114,15 +126,17 @@ do not constitute certification or a comprehensive security assessment.
 - Identical empty allow rules on both security groups preclude a claim of demonstrated incremental network isolation.
 - An AMI captures disk-based state, not volatile memory. The no-reboot acquisition may not guarantee application or filesystem consistency. Disk-content hashing, examination and restore testing were not performed.
 - SHA-256 checks of copied evidence demonstrate byte integrity against retained manifests at the time of verification. They do not validate the AWS-signed CloudTrail digest chain, establish full custody or prove immutability.
-- No automatic detection/response pipeline, real adversarial activity, production recovery or organization-wide compliance assessment was demonstrated.
-- Retained S3 and snapshot storage can incur ongoing charges. The preliminary account-level cost view was inexpensive but does not establish a final lab-only cost.
-- Launch template hardening and Auto Scaling replacement validation are possible future practice objectives and were not part of this exercise.
+- Production recovery and organization-wide compliance assessment were outside the validation scope.
+- Retained S3 and snapshot storage can incur ongoing charges. The preliminary account-level cost view was inexpensive but does not establish a final project-only cost.
+- Automated detection and remediation, launch template hardening and Auto Scaling replacement validation are potential future engineering enhancements beyond the completed manual response workflow.
 
 ## Tools and reproduction context
 
-AWS CLI, EC2, EBS, IAM, CloudTrail, S3, Athena, Glue, Terraform, Git Bash, jq and SHA-256. Workload and forensics root modules are kept separate. The exported roots retain their relative structure, example inputs and provider lockfiles. Live reproduction requires an independently authorized isolated Test account, separately authorized access to a centralized CloudTrail log archive, a dedicated remote state backend and locally supplied private variables. These dependencies and the original environment are not included. For prerequisites, local mocked validation and operational safeguards, refer to the [lab implementation guide](README.md). No live deployment is needed to review this case study.
+AWS CLI, EC2, EBS, IAM, CloudTrail, S3, Athena, Glue, Terraform, Git Bash, jq and SHA-256. Workload and forensics root modules are kept separate. The exported roots retain their relative structure, example inputs and provider lockfiles. Live reproduction requires an independently authorized isolated Test account, separately authorized access to a centralized CloudTrail log archive, a dedicated remote state backend and locally supplied private variables. These dependencies and the original environment are not included. For prerequisites, local mocked validation and operational safeguards, refer to the [project README](README.md). No live deployment is needed to review this case study.
 
-The source work was performed with instructor/Codex assistance and guided manual execution. Original evidence, private operational runbook and study walkthrough are kept outside the public documentation. Only reviewed, sanitized artifacts may accompany this case study.
+## Project contribution and attribution
+
+The hands-on implementation and manual execution were completed with instructor and Codex assistance. The supporting artifacts document the engineering decisions, actions and verified outcomes. Original evidence and private operational procedures remain outside the public documentation. Only reviewed, sanitized artifacts accompany this case study.
 
 ## Technical references
 

@@ -1,8 +1,8 @@
-# Evidence summary: EC2 forensic evidence acquisition
+# EC2 Forensic Evidence Acquisition | Evidence Summary
 
-**PB-02 Practice Lab 1 | AWS incident response | December 27, 2026**
+**AWS incident response engineering | PB-02 | December 27, 2026**
 
-This evidence summary accompanies the [case study](CASE-STUDY.md) and [lab implementation guide](README.md). It documents a completed, guided manual incident response exercise in an isolated AWS test environment. A restricted simulation role deliberately launched an EC2 instance outside the approved Terraform provisioning process. No production incident, actual adversary or automated response pipeline was involved.
+This evidence summary documents the observed results of the EC2 forensic evidence acquisition and incident response workflow described in the [case study](CASE-STUDY.md) and [project README](README.md). The workflow was validated against a simulated security incident in an isolated personal AWS sandbox environment. A restricted simulation role deliberately launched an EC2 instance outside the approved Terraform provisioning process.
 
 ## Architecture and evidence lifecycle
 
@@ -14,7 +14,7 @@ The architecture illustrates the relationship between centralized audit logging,
 
 ## Evidence handling and redaction
 
-The 15 linked screenshots are sanitized copies of observations captured during the exercise. Original CloudTrail log files, configuration exports, full event identifiers, resource identifiers, forensic artifacts and checksum manifests remain private.
+The 15 linked screenshots are sanitized copies of observations captured during the project. Original CloudTrail log files, configuration exports, full event identifiers, resource identifiers, forensic artifacts and checksum manifests remain private.
 
 Opaque redactions and descriptive aliases identify related resources without disclosing actual values. In these screenshots, aliases are presentation annotations rather than executable AWS identifiers or original JSON/CSV records.
 
@@ -72,9 +72,9 @@ The consolidated timeline is supported by evidence 07, 08, 10, 11, 12, 13, 16 an
 
 ## Operational verification and scope
 
-These historical lab results were also verified through read-only inventory, evidence round-trip checks and Terraform state reconciliation. Not every result is independently displayed in the selected screenshots.
+These historical sandbox results were also verified through read-only inventory, evidence round-trip checks and Terraform state reconciliation. Not every result is independently displayed in the selected screenshots.
 
-| Measure | Verified lab result |
+| Measure | Verified sandbox result |
 |---|---|
 | Relevant launch events | 4 (2 accepted, 2 denied) |
 | Original compressed CloudTrail objects retained | 51 |
@@ -87,29 +87,30 @@ These historical lab results were also verified through read-only inventory, evi
 
 The initial evidence transfer omitted the CloudTrail checksum manifest. It was uploaded and independently verified later. All three evidence manifest sets were verified before the separately approved workload destruction. The corrected procedure requires uploading each corresponding manifest during acquisition and verifying downloaded evidence against the trusted local manifest before analysis.
 
-Post-cleanup checks confirmed removal of the scoped instances and original root volumes, lab VPC and simulation IAM role. The evidence bucket, three manifests, original CloudTrail copies, Athena workgroup, Glue catalog, Terraform backend and authorized lab/log-archive access remained available. The private AMI and snapshot were independently checked before and after eradication. Retained evidence storage can incur ongoing charges.
+Post-cleanup checks confirmed removal of the scoped instances and original root volumes, sandbox VPC and simulation IAM role. The evidence bucket, three manifests, original CloudTrail copies, Athena workgroup, Glue catalog, Terraform backend and authorized sandbox and log-archive access remained available. The private AMI and snapshot were independently checked before and after eradication. Retained evidence storage can incur ongoing charges.
 
-## Historical source validation
+## Historical source and export validation
 
-The engineering source was reviewed and tested before portfolio export preparation. These are historical results for the reviewed source, not a claim that this portfolio snapshot has been separately validated or that the controls are fully compliant.
+The engineering source was reviewed and tested before portfolio export preparation. These are historical results for the reviewed source, not evidence that the controls are fully compliant. The isolated 33-file portfolio export was subsequently reviewed and recorded the same Terraform, TFLint, Checkov and Gitleaks outcomes. Those results predate this documentation amendment.
 
 | Check | Historical result |
 |---|---|
 | Terraform format and validate | Both independent root modules passed |
 | Terraform mocked plan tests | 4 passed, 0 failed |
 | TFLint | Both roots passed |
-| Checkov | 47 passed, 10 failed, 0 skipped. Findings and lab risk decisions are documented in the implementation guide |
+| Checkov | 47 passed, 10 failed, 0 skipped. Findings and sandbox risk decisions are documented in the [scanner review](README.md#scanner-review-and-deferred-items) |
 | Gitleaks | No leaks detected within the reviewed source, history and staged-content scan scopes |
 
 The workload tests assessed isolation configuration and rejection of another operator. The forensics tests assessed preservation configuration and rejection of another operator. These mocked tests do not prove live AWS isolation, authorization enforcement or evidence immutability. The source review did not waive or suppress the Checkov failures.
 
 ## Assessment limitations
 
-- The exercise used deliberate synthetic activity and guided manual response. It does not establish independent production incident response experience or automated detection and remediation.
 - A successful API operation does not itself prove organizational authorization or resource initialization.
 - Both security groups had empty allow rules. The containment configuration was verified, but an incremental reduction in connectivity was not demonstrated.
 - The no-reboot AMI acquisition preserves disk-based evidence, not volatile memory. Application consistency, disk-content hashing, forensic examination, restore testing and production recovery were outside the completed scope.
 - Local and downloaded-file SHA-256 checks demonstrate byte integrity against the retained manifests at the time of verification. CloudTrail signed digest-chain validation, complete chain-of-custody assurance and immutable storage were not established.
-- Launch template remediation, Auto Scaling instance refresh, and recurrence prevention through automated response remain future practice objectives.
+- Automated detection and remediation, launch template remediation and Auto Scaling instance refresh remain potential future engineering enhancements beyond the completed manual response workflow.
 
-The selected screenshots are secondary presentation artifacts. The private source evidence and the associated custody records remain authoritative for the observed lab results.
+The incident evidence SHA-256 manifests are used to verify original evidence integrity. Portfolio publication-copy checksums serve a separate purpose and are not incident evidence custody records.
+
+Project contribution and attribution are documented in the [case study](CASE-STUDY.md#project-contribution-and-attribution). The selected screenshots are secondary presentation artifacts. The private source evidence and the associated custody records remain authoritative for the observed results.
