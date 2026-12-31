@@ -1,0 +1,2 @@
+bucket              = "<approved-test-state-bucket>"
+allowed_account_ids = ["<trusted-test-account-id>"]

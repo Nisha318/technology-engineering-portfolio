@@ -1,0 +1,220 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1200" viewBox="0 0 1920 1200" font-family="DejaVu Sans, Arial, sans-serif">
+<defs>
+<marker id="arr" markerWidth="10" markerHeight="10" refX="8.5" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10z" fill="#485b70"/></marker>
+<marker id="blue" markerWidth="10" markerHeight="10" refX="8.5" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10z" fill="#287bb5"/></marker>
+<marker id="orange" markerWidth="10" markerHeight="10" refX="8.5" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10z" fill="#bf6c12"/></marker>
+<marker id="green" markerWidth="10" markerHeight="10" refX="8.5" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10z" fill="#31865b"/></marker>
+</defs>
+<rect x="0" y="0" width="1920" height="1200" rx="0" fill="#ffffff" stroke="none" stroke-width="1"/>
+<rect x="0" y="0" width="1920" height="112" rx="0" fill="#232f3e" stroke="none" stroke-width="1"/>
+<rect x="38" y="27" width="7" height="60" rx="3" fill="#ff9900" stroke="none" stroke-width="1"/>
+<text x="62" y="52" font-size="36" font-weight="700" fill="#ffffff" text-anchor="start">PB-02  |  EC2 forensic evidence acquisition</text>
+<text x="63" y="84" font-size="19" font-weight="400" fill="#c7d4e0" text-anchor="start">AWS Security Automation &amp; Continuous Compliance Platform  •  Practice Lab 1  •  December 2026</text>
+<rect x="374" y="140" width="1512" height="943" rx="14" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+<text x="394" y="169" font-size="18" font-weight="700" fill="#46586b" text-anchor="start">AWS CLOUD</text>
+<rect x="403" y="321" width="352" height="330" rx="10" fill="#ffffff" stroke="#64748b" stroke-width="2" stroke-dasharray="9 6"/>
+<text x="420" y="348" font-size="18" font-weight="700" fill="#232f3e" text-anchor="start">LOG ARCHIVE ACCOUNT</text>
+<rect x="790" y="182" width="1068" height="878" rx="12" fill="#ffffff" stroke="#52657d" stroke-width="2"/>
+<text x="810" y="211" font-size="20" font-weight="700" fill="#232f3e" text-anchor="start">TEST ACCOUNT</text>
+<text x="1832" y="211" font-size="18" font-weight="600" fill="#46586b" text-anchor="end">us-east-1</text>
+<rect x="35" y="180" width="305" height="873" rx="12" fill="#f7fafc" stroke="#8b9bab" stroke-width="2"/>
+<text x="53" y="210" font-size="17" font-weight="700" fill="#232f3e" text-anchor="start">RESPONDER WORKSTATION</text>
+<rect x="51" y="235" width="273" height="110" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="65" y="250" width="54" height="54" rx="7" fill="#b12346" stroke="none" stroke-width="1"/>
+<g transform="translate(65 250)" stroke="white" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<circle cx="27" cy="18" r="8"/><path d="M11 43v-4c0-9 7-14 16-14s16 5 16 14v4z"/>
+</g>
+<text x="131" y="267" font-size="20" font-weight="700" fill="#232f3e" text-anchor="start">Lab operator</text>
+<text x="131" y="292" font-size="17" font-weight="400" fill="#46586b" text-anchor="start">IAM Identity Center</text>
+<text x="131" y="315" font-size="17" font-weight="400" fill="#46586b" text-anchor="start">Temporary SSO</text>
+<rect x="51" y="375" width="273" height="130" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="65" y="390" width="54" height="54" rx="7" fill="#45566e" stroke="none" stroke-width="1"/>
+<g transform="translate(65 390)" stroke="white" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<rect x="8" y="11" width="38" height="31" rx="3"/><path d="M8 19h38m-30 8 5 5-5 5m9 0h12"/>
+</g>
+<text x="131" y="407" font-size="20" font-weight="700" fill="#232f3e" text-anchor="start">CLI / Terraform</text>
+<text x="131" y="432" font-size="17" font-weight="400" fill="#46586b" text-anchor="start">Scoped AWS profiles</text>
+<text x="131" y="455" font-size="17" font-weight="400" fill="#46586b" text-anchor="start">Git Bash, jq</text>
+<text x="131" y="478" font-size="17" font-weight="400" fill="#46586b" text-anchor="start">Reviewed plans</text>
+<rect x="51" y="565" width="273" height="153" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="65" y="580" width="54" height="54" rx="7" fill="#31865b" stroke="none" stroke-width="1"/>
+<g transform="translate(65 580)" stroke="white" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<path d="M15 8h17l8 8v30H15zM32 8v10h8M21 26h13m-13 8h13"/>
+</g>
+<text x="131" y="597" font-size="20" font-weight="700" fill="#232f3e" text-anchor="start">Private evidence</text>
+<text x="131" y="622" font-size="17" font-weight="400" fill="#46586b" text-anchor="start">Compressed logs</text>
+<text x="131" y="645" font-size="17" font-weight="400" fill="#46586b" text-anchor="start">Configuration records</text>
+<text x="131" y="668" font-size="17" font-weight="400" fill="#46586b" text-anchor="start">SHA-256 manifests</text>
+<rect x="51" y="755" width="273" height="120" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="65" y="770" width="54" height="54" rx="7" fill="#7e50a2" stroke="none" stroke-width="1"/>
+<g transform="translate(65 770)" stroke="white" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<circle cx="24" cy="23" r="13"/><path d="M33 33l11 11M17 26l5-6 5 4 5-7"/>
+</g>
+<text x="131" y="787" font-size="20" font-weight="700" fill="#232f3e" text-anchor="start">Local analysis</text>
+<text x="131" y="812" font-size="17" font-weight="400" fill="#46586b" text-anchor="start">Event correlation</text>
+<text x="131" y="835" font-size="17" font-weight="400" fill="#46586b" text-anchor="start">Timeline and checks</text>
+<rect x="61" y="936" width="252" height="27" rx="13" fill="#dceee1" stroke="none" stroke-width="1"/>
+<text x="187.0" y="955" font-size="13" font-weight="700" fill="#23633f" text-anchor="middle">OUTSIDE PUBLIC GIT</text>
+<text x="55" y="989" font-size="16" font-weight="400" fill="#46586b" text-anchor="start">Raw evidence and plans</text>
+<text x="55" y="1012" font-size="16" font-weight="400" fill="#46586b" text-anchor="start">remain private.</text>
+<rect x="403" y="194" width="352" height="102" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="417" y="209" width="54" height="54" rx="7" fill="#b12346" stroke="none" stroke-width="1"/>
+<g transform="translate(417 209)" stroke="white" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<path d="M11 12h29v30H11zM17 20h17m-17 7h17m-17 7h11"/><circle cx="39" cy="36" r="6" fill="#b12346"/><path d="M43 41l5 5"/>
+</g>
+<text x="483" y="226" font-size="20" font-weight="700" fill="#232f3e" text-anchor="start">Organization CloudTrail</text>
+<text x="483" y="251" font-size="17" font-weight="400" fill="#46586b" text-anchor="start">Existing centralized trail</text>
+<text x="483" y="274" font-size="17" font-weight="400" fill="#46586b" text-anchor="start">Management API events</text>
+<rect x="420" y="372" width="318" height="147" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="434" y="387" width="54" height="54" rx="7" fill="#528c2f" stroke="none" stroke-width="1"/>
+<g transform="translate(434 387)" stroke="white" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<ellipse cx="27" cy="15" rx="16" ry="6"/><path d="M11 15l4 24q12 8 24 0l4-24M13 27q14 7 28 0"/>
+</g>
+<text x="500" y="404" font-size="20" font-weight="700" fill="#232f3e" text-anchor="start">Amazon S3 archive</text>
+<text x="500" y="429" font-size="17" font-weight="400" fill="#46586b" text-anchor="start">Original CloudTrail logs</text>
+<text x="500" y="452" font-size="17" font-weight="400" fill="#46586b" text-anchor="start">Scoped acquisition only</text>
+<text x="500" y="475" font-size="17" font-weight="400" fill="#46586b" text-anchor="start">Separate admin profile</text>
+<rect x="433" y="567" width="204" height="27" rx="13" fill="#e4edf6" stroke="none" stroke-width="1"/>
+<text x="535.0" y="586" font-size="13" font-weight="700" fill="#35566f" text-anchor="middle">EXISTING / PRESERVED</text>
+<text x="420" y="615" font-size="15" font-weight="400" fill="#46586b" text-anchor="start">No archive cleanup performed</text>
+<rect x="814" y="235" width="445" height="107" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="828" y="250" width="54" height="54" rx="7" fill="#b12346" stroke="none" stroke-width="1"/>
+<g transform="translate(828 250)" stroke="white" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<path d="M27 8l16 7v12c0 11-8 17-16 21-8-4-16-10-16-21V15z"/><path d="M20 28l5 5 10-12"/>
+</g>
+<text x="894" y="267" font-size="20" font-weight="700" fill="#232f3e" text-anchor="start">EC2 control plane / IAM</text>
+<text x="894" y="292" font-size="17" font-weight="400" fill="#46586b" text-anchor="start">Approved Terraform operator</text>
+<text x="894" y="315" font-size="17" font-weight="400" fill="#46586b" text-anchor="start">Scoped simulation role (removed)</text>
+<rect x="1285" y="235" width="549" height="107" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="1299" y="250" width="54" height="54" rx="7" fill="#528c2f" stroke="none" stroke-width="1"/>
+<g transform="translate(1299 250)" stroke="white" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<ellipse cx="27" cy="15" rx="16" ry="6"/><path d="M11 15l4 24q12 8 24 0l4-24M13 27q14 7 28 0"/>
+</g>
+<text x="1365" y="267" font-size="20" font-weight="700" fill="#232f3e" text-anchor="start">Amazon S3 Terraform backend</text>
+<text x="1365" y="292" font-size="17" font-weight="400" fill="#46586b" text-anchor="start">Two state keys • SSE-S3 • native locking</text>
+<text x="1365" y="315" font-size="17" font-weight="400" fill="#46586b" text-anchor="start">Workload state empty; forensics state retained</text>
+<rect x="814" y="379" width="505" height="404" rx="10" fill="#f8fbf8" stroke="#56874d" stroke-width="2"/>
+<text x="831" y="407" font-size="18" font-weight="700" fill="#397549" text-anchor="start">ISOLATED VPC</text>
+<rect x="1120" y="388" width="183" height="27" rx="13" fill="#f8e4d3" stroke="none" stroke-width="1"/>
+<text x="1211.5" y="407" font-size="13" font-weight="700" fill="#914a0e" text-anchor="middle">DESTROYED</text>
+<rect x="831" y="429" width="471" height="333" rx="8" fill="#fff" stroke="#71a58f" stroke-width="1.6" stroke-dasharray="7 5"/>
+<text x="845" y="455" font-size="16" font-weight="700" fill="#376854" text-anchor="start">Private subnet • local-only route table</text>
+<text x="845" y="478" font-size="15" font-weight="400" fill="#46586b" text-anchor="start">No public IP • both initially in workload SG</text>
+<rect x="847" y="495" width="212" height="135" rx="8" fill="#fff8ef" stroke="#e0ac73" stroke-width="1.4"/>
+<rect x="859" y="507" width="54" height="54" rx="7" fill="#e47b16" stroke="none" stroke-width="1"/>
+<g transform="translate(859 507)" stroke="white" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<rect x="15" y="15" width="24" height="24" rx="3"/><rect x="22" y="22" width="10" height="10" rx="1"/><path d="M20 10v5m7-5v5m7-5v5M20 39v5m7-5v5m7-5v5M10 20h5m-5 7h5m-5 7h5m24-14h5m-5 7h5m-5 7h5"/>
+</g>
+<text x="923" y="526" font-size="16" font-weight="700" fill="#232f3e" text-anchor="start">Baseline EC2</text>
+<text x="859" y="578" font-size="15" font-weight="400" fill="#46586b" text-anchor="start">Approved instance</text>
+<text x="859" y="600" font-size="15" font-weight="400" fill="#46586b" text-anchor="start">t3.micro • IMDSv2</text>
+<text x="859" y="622" font-size="15" font-weight="400" fill="#46586b" text-anchor="start">Encrypted root EBS</text>
+<rect x="1074" y="495" width="212" height="135" rx="8" fill="#fff8ef" stroke="#e0ac73" stroke-width="1.4"/>
+<rect x="1086" y="507" width="54" height="54" rx="7" fill="#e47b16" stroke="none" stroke-width="1"/>
+<g transform="translate(1086 507)" stroke="white" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<rect x="15" y="15" width="24" height="24" rx="3"/><rect x="22" y="22" width="10" height="10" rx="1"/><path d="M20 10v5m7-5v5m7-5v5M20 39v5m7-5v5m7-5v5M10 20h5m-5 7h5m-5 7h5m24-14h5m-5 7h5m-5 7h5"/>
+</g>
+<text x="1150" y="526" font-size="16" font-weight="700" fill="#232f3e" text-anchor="start">Simulated EC2</text>
+<text x="1086" y="578" font-size="15" font-weight="400" fill="#46586b" text-anchor="start">Unauthorized launch</text>
+<text x="1086" y="600" font-size="15" font-weight="400" fill="#46586b" text-anchor="start">t3.micro • IMDSv2</text>
+<text x="1086" y="622" font-size="15" font-weight="400" fill="#46586b" text-anchor="start">Encrypted root EBS</text>
+<rect x="846" y="647" width="213" height="81" rx="7" fill="#fff" stroke="#95a7b7" stroke-width="1.2"/>
+<text x="858" y="670" font-size="17" font-weight="700" fill="#232f3e" text-anchor="start">Workload SG</text>
+<text x="858" y="692" font-size="14" font-weight="400" fill="#46586b" text-anchor="start">No inbound / outbound</text>
+<text x="858" y="712" font-size="14" font-weight="400" fill="#46586b" text-anchor="start">Baseline remains here</text>
+<rect x="1074" y="647" width="212" height="81" rx="7" fill="#fff" stroke="#95a7b7" stroke-width="1.2"/>
+<text x="1086" y="670" font-size="17" font-weight="700" fill="#232f3e" text-anchor="start">Containment SG</text>
+<text x="1086" y="692" font-size="14" font-weight="400" fill="#46586b" text-anchor="start">No inbound / outbound</text>
+<text x="1086" y="712" font-size="14" font-weight="400" fill="#46586b" text-anchor="start">Suspect reassigned</text>
+<path d="M1000 647 V634" fill="none" stroke="#485b70" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1180 630 V647" fill="none" stroke="#bf6c12" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#orange)"/>
+<text x="846" y="751" font-size="14" font-weight="600" fill="#924f18" text-anchor="start">Same empty rules: no incremental isolation proven</text>
+<rect x="814" y="818" width="505" height="172" rx="10" fill="#f0f8f1" stroke="#31865b" stroke-width="2"/>
+<text x="831" y="846" font-size="17" font-weight="700" fill="#23633f" text-anchor="start">RETAINED FORENSIC ARTIFACTS</text>
+<rect x="838" y="869" width="54" height="54" rx="7" fill="#e47b16" stroke="none" stroke-width="1"/>
+<g transform="translate(838 869)" stroke="white" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<rect x="11" y="11" width="32" height="32" rx="3"/><path d="M17 33l8-10 6 7 5-4 5 7M20 19h.1"/>
+</g>
+<text x="906" y="887" font-size="18" font-weight="700" fill="#232f3e" text-anchor="start">Private AMI</text>
+<text x="906" y="910" font-size="16" font-weight="400" fill="#232f3e" text-anchor="start">Available</text>
+<rect x="1057" y="869" width="54" height="54" rx="7" fill="#528c2f" stroke="none" stroke-width="1"/>
+<g transform="translate(1057 869)" stroke="white" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<ellipse cx="27" cy="13" rx="15" ry="6"/><path d="M12 13v27c0 8 30 8 30 0V13M12 26c0 8 30 8 30 0"/>
+</g>
+<text x="1125" y="887" font-size="18" font-weight="700" fill="#232f3e" text-anchor="start">EBS snapshot</text>
+<text x="1125" y="910" font-size="15" font-weight="400" fill="#232f3e" text-anchor="start">Encrypted • completed</text>
+<text x="831" y="958" font-size="15" font-weight="400" fill="#46586b" text-anchor="start">No reboot requested • no memory acquisition</text>
+<rect x="1370" y="379" width="464" height="611" rx="10" fill="#f0f8f1" stroke="#31865b" stroke-width="2"/>
+<text x="1387" y="407" font-size="18" font-weight="700" fill="#23633f" text-anchor="start">FORENSICS ROOT</text>
+<rect x="1690" y="388" width="127" height="27" rx="13" fill="#cee9d5" stroke="none" stroke-width="1"/>
+<text x="1753.5" y="407" font-size="13" font-weight="700" fill="#23633f" text-anchor="middle">RETAINED</text>
+<rect x="1387" y="434" width="430" height="212" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="1401" y="449" width="54" height="54" rx="7" fill="#528c2f" stroke="none" stroke-width="1"/>
+<g transform="translate(1401 449)" stroke="white" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<ellipse cx="27" cy="15" rx="16" ry="6"/><path d="M11 15l4 24q12 8 24 0l4-24M13 27q14 7 28 0"/>
+</g>
+<text x="1467" y="466" font-size="20" font-weight="700" fill="#232f3e" text-anchor="start">Amazon S3 evidence</text>
+<text x="1467" y="491" font-size="17" font-weight="400" fill="#46586b" text-anchor="start">original/cloudtrail/  •  51 logs</text>
+<text x="1467" y="514" font-size="17" font-weight="400" fill="#46586b" text-anchor="start">configuration/</text>
+<text x="1467" y="537" font-size="17" font-weight="400" fill="#46586b" text-anchor="start">investigation/  •  timeline + events</text>
+<text x="1467" y="560" font-size="17" font-weight="400" fill="#46586b" text-anchor="start">manifests/  •  3 SHA-256 manifests</text>
+<text x="1467" y="583" font-size="17" font-weight="400" fill="#46586b" text-anchor="start">results/  •  disposable query output</text>
+<text x="1401" y="626" font-size="15" font-weight="700" fill="#376854" text-anchor="start">Versioning • SSE-S3 • public access blocked</text>
+<rect x="1387" y="704" width="208" height="148" rx="8" fill="#fff" stroke="#cbd5e1" stroke-width="1.4"/>
+<rect x="1402" y="717" width="54" height="54" rx="7" fill="#7e50a2" stroke="none" stroke-width="1"/>
+<g transform="translate(1402 717)" stroke="white" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<circle cx="24" cy="23" r="13"/><path d="M33 33l11 11M17 26l5-6 5 4 5-7"/>
+</g>
+<text x="1467" y="737" font-size="18" font-weight="700" fill="#232f3e" text-anchor="start">Athena</text>
+<text x="1400" y="782" font-size="15" font-weight="400" fill="#46586b" text-anchor="start">Workgroup enabled</text>
+<text x="1400" y="803" font-size="15" font-weight="400" fill="#46586b" text-anchor="start">100 MiB cutoff</text>
+<text x="1400" y="824" font-size="15" font-weight="400" fill="#46586b" text-anchor="start">Encrypted results</text>
+<rect x="1609" y="704" width="208" height="148" rx="8" fill="#fff" stroke="#cbd5e1" stroke-width="1.4"/>
+<rect x="1624" y="717" width="54" height="54" rx="7" fill="#7e50a2" stroke="none" stroke-width="1"/>
+<g transform="translate(1624 717)" stroke="white" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<rect x="10" y="11" width="14" height="14" rx="2"/><rect x="30" y="11" width="14" height="14" rx="2"/><rect x="10" y="31" width="14" height="14" rx="2"/><rect x="30" y="31" width="14" height="14" rx="2"/>
+</g>
+<text x="1690" y="737" font-size="18" font-weight="700" fill="#232f3e" text-anchor="start">AWS Glue</text>
+<text x="1622" y="782" font-size="15" font-weight="400" fill="#46586b" text-anchor="start">Catalog database</text>
+<text x="1622" y="803" font-size="15" font-weight="400" fill="#46586b" text-anchor="start">cloudtrail_events</text>
+<text x="1622" y="824" font-size="15" font-weight="400" fill="#46586b" text-anchor="start">S3 log location</text>
+<rect x="1387" y="871" width="430" height="95" rx="8" fill="#fff" stroke="#cbd5e1" stroke-width="1.4"/>
+<text x="1401" y="896" font-size="17" font-weight="700" fill="#232f3e" text-anchor="start">Validation after cleanup</text>
+<text x="1401" y="921" font-size="15" font-weight="400" fill="#46586b" text-anchor="start">55 evidence files hash-verified • 7 timeline events</text>
+<text x="1401" y="943" font-size="15" font-weight="400" fill="#46586b" text-anchor="start">Forensics state and backend remain accessible</text>
+<path d="M814 278 H755" fill="none" stroke="#287bb5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+<text x="784" y="263" font-size="16" font-weight="700" fill="#287bb5" text-anchor="middle">1</text>
+<path d="M702 296 V372" fill="none" stroke="#287bb5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+<text x="685" y="315" font-size="15" font-weight="700" fill="#287bb5" text-anchor="end">2  Deliver logs</text>
+<path d="M420 445 H364 V630 H324" fill="none" stroke="#287bb5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+<text x="356" y="553" font-size="17" font-weight="700" fill="#287bb5" text-anchor="end">3</text>
+<path d="M187 345 V375" fill="none" stroke="#485b70" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/>
+<path d="M187 505 V565" fill="none" stroke="#485b70" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/>
+<path d="M187 718 V755" fill="none" stroke="#31865b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green)"/>
+<path d="M324 286 H352 V136 H1040 V235" fill="none" stroke="#485b70" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 7" marker-end="url(#arr)"/>
+<text x="687" y="128" font-size="14" font-weight="600" fill="#485b70" text-anchor="middle">Authorized API calls / Terraform</text>
+<path d="M1286 563 H1337 V902 H1319" fill="none" stroke="#bf6c12" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#orange)"/>
+<text x="1348" y="790" font-size="17" font-weight="700" fill="#bf6c12" text-anchor="middle">5</text>
+<path d="M1495 704 V648" fill="none" stroke="#31865b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green)"/>
+<text x="1510" y="682" font-size="16" font-weight="700" fill="#31865b" text-anchor="start">6</text>
+<path d="M1595 747 H1609" fill="none" stroke="#485b70" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/>
+<path d="M1712 704 V676 H1712 V648" fill="none" stroke="#31865b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6" marker-end="url(#green)"/>
+<path d="M324 672 H353 V1023 H1351 V542 H1387" fill="none" stroke="#287bb5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+<rect x="543" y="1003" width="581" height="35" rx="6" fill="#f8fafc" stroke="none" stroke-width="1"/>
+<text x="834" y="1027" font-size="16" font-weight="700" fill="#287bb5" text-anchor="middle">4  Upload originals, configuration, timeline and manifests</text>
+<path d="M1498 342 V355 H1066 V379" fill="none" stroke="#485b70" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 6" marker-end="url(#arr)"/>
+<path d="M1712 342 V379" fill="none" stroke="#485b70" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 6" marker-end="url(#arr)"/>
+<path d="M1047 342 V379" fill="none" stroke="#485b70" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/>
+<rect x="35" y="1100" width="1851" height="75" rx="10" fill="#f1f5f9" stroke="#d1dbe5" stroke-width="1"/>
+<rect x="52" y="1118" width="16" height="16" rx="3" fill="#f8e4d3" stroke="#bf6c12" stroke-width="1"/>
+<text x="77" y="1132" font-size="16" font-weight="600" fill="#232f3e" text-anchor="start">Destroyed at closeout</text>
+<rect x="295" y="1118" width="16" height="16" rx="3" fill="#cee9d5" stroke="#31865b" stroke-width="1"/>
+<text x="320" y="1132" font-size="16" font-weight="600" fill="#232f3e" text-anchor="start">Preserved</text>
+<path d="M470 1126 H530" fill="none" stroke="#287bb5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+<text x="545" y="1132" font-size="16" font-weight="400" fill="#232f3e" text-anchor="start">Evidence / audit flow</text>
+<path d="M765 1126 H825" fill="none" stroke="#485b70" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#arr)"/>
+<text x="840" y="1132" font-size="16" font-weight="400" fill="#232f3e" text-anchor="start">Identity / state relationship</text>
+<path d="M1130 1126 H1190" fill="none" stroke="#bf6c12" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#orange)"/>
+<text x="1204" y="1132" font-size="16" font-weight="400" fill="#232f3e" text-anchor="start">Containment / image acquisition</text>
+<text x="52" y="1157" font-size="16" font-weight="400" fill="#46586b" text-anchor="start">Scope: guided TEST-only exercise. Baseline and simulated instance shown at acquisition time; no workload survives cleanup.</text>
+</svg>
